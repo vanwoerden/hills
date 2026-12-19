@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hill chart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Hill chart <span id="project-title" class="muted"></span></h1>
+    <button id="settings-toggle" type="button" class="ghost">Settings</button>
+  </header>
+
+  <form id="settings" class="panel" hidden>
+    <p class="muted">Reads a GitHub Project set up the Shape It way: fields <b>Cycle</b> (iteration or single select),
+      <b>Kind</b> (<code>Pitch</code>, <code>Bet</code>) and <b>Appetite</b>. Your token stays in this browser and is sent only to api.github.com.</p>
+    <div class="grid">
+      <label>Owner <input name="owner" placeholder="user or organization" required></label>
+      <label>Project number <input name="number" type="number" min="1" required></label>
+      <label class="wide">Token <input name="token" type="password" autocomplete="off" placeholder="classic token with read:project and repo"></label>
+    </div>
+    <label class="check"><input name="remember" type="checkbox"> Remember the token in this browser</label>
+    <div class="actions">
+      <button type="submit">Load project</button>
+      <button type="button" id="demo" class="ghost">Show demo data</button>
+      <button type="button" id="forget" class="ghost">Forget token</button>
+    </div>
+  </form>
+
+  <main id="app"><p class="muted">Open Settings to connect a project, or show the demo data.</p></main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

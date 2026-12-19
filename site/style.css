@@ -1,0 +1,64 @@
+:root {
+  --bg: #f7f7f5; --card: #fff; --ink: #1d1d1f; --muted: #6b6b70; --line: #e2e2e0;
+  --hill: #c9c9c6; --accent: #2f6fdb; --warn: #b8571b;
+  color-scheme: light dark;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161617; --card: #1f1f21; --ink: #ececee; --muted: #9a9aa0; --line: #333336; --hill: #4a4a4e; --accent: #6b9bf0; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main, .top, .panel { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+h3 { font-size: 16px; margin: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.muted { color: var(--muted); font-weight: normal; }
+code { font-size: 13px; }
+
+button { font: inherit; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+input { font: inherit; padding: 7px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); width: 100%; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 160px; gap: 10px; }
+.grid label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.grid .wide { grid-column: 1 / -1; }
+.check { display: flex; gap: 6px; align-items: center; margin-top: 10px; font-size: 13px; }
+.check input { width: auto; }
+.actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+.cycles { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+.cycles button { padding: 5px 12px; font-size: 13px; }
+.cycle-head { display: flex; gap: 16px; align-items: baseline; margin-top: 14px; flex-wrap: wrap; }
+
+.bet { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-top: 16px; }
+.bet-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.bet-head .pct { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--muted); }
+.badge { font-size: 12px; padding: 1px 8px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.bar { height: 4px; background: var(--line); border-radius: 2px; margin: 10px 0 4px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); }
+
+svg.hill { width: 100%; height: auto; display: block; margin-top: 8px; }
+svg.hill .curve { fill: none; stroke: var(--hill); stroke-width: 2; }
+svg.hill .base, svg.hill .mid { stroke: var(--line); stroke-width: 1.5; }
+svg.hill .mid { stroke-dasharray: 3 4; }
+svg.hill text { fill: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+svg.hill circle { stroke: var(--card); stroke-width: 2; }
+svg.hill circle.dropped { fill-opacity: .25; stroke-dasharray: 3 2; }
+svg.hill .label { text-transform: none; letter-spacing: 0; fill: var(--ink); font-size: 12px; }
+
+table.scopes { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+table.scopes td { padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+table.scopes td.num { text-align: right; width: 48px; font-variant-numeric: tabular-nums; color: var(--muted); }
+table.scopes .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+table.scopes .note { color: var(--muted); font-size: 13px; }
+.updates { list-style: none; padding: 0; margin: 0; }
+.updates li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.updates .when { color: var(--muted); font-size: 12px; }
+.pitches { list-style: none; padding: 0; margin: 0; }
+.pitches li { padding: 6px 0; border-top: 1px solid var(--line); display: flex; gap: 8px; align-items: baseline; }
+.error { color: var(--warn); }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
